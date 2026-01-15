@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alaya - Perfume</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">ALAYA PERFUME</div>
+            <nav>
+                <a href="#hero">Home</a>
+                <a href="#products">Best Perfumes</a>
+                <a href="#trivia">Perfume Trivia</a>
+                <a href="#" onclick="openHowItWorks(); return false;">How It Works</a>
+                <a href="#footer">Contact</a>
+            </nav>
+            <div class="header-icons">
+                <div class="icon-btn" id="searchBtn">🔍</div>
+                <div class="icon-btn" id="cartBtn">
+                    🛒
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+                <div class="icon-btn" id="accountBtn">👤</div>
+            </div>
+        </header>
+
+        <!-- Search Modal -->
+        <div class="search-modal" id="searchModal">
+            <div class="search-content">
+                <div class="search-header">
+                    <h2>Search Perfumes</h2>
+                    <button class="close-btn" onclick="closeSearch()">&times;</button>
+                </div>
+                <input type="text" id="searchInput" class="search-input" placeholder="Search by scent name (e.g., Aqua Bloom, Spice Vanilla...)" onkeyup="searchPerfumes()">
+                <div id="searchResults" class="search-results"></div>
+            </div>
+        </div>
+
+        <!-- Account Modal -->
+        <div class="account-modal" id="accountModal">
+            <div class="account-content">
+                <div class="account-header">
+                    <h2>Account</h2>
+                    <button class="close-btn" onclick="closeAccount()">&times;</button>
+                </div>
+                <div id="accountForm">
+                    <div class="tab-buttons">
+                        <button class="tab-btn active" onclick="showLogin()">Login</button>
+                        <button class="tab-btn" onclick="showSignup()">Sign Up</button>
+                    </div>
+                    
+                    <!-- Login Form -->
+                    <div id="loginForm" class="form-container">
+                        <h3>Welcome Back!</h3>
+                        <input type="email" placeholder="Email" class="form-input" id="loginEmail">
+                        <input type="password" placeholder="Password" class="form-input" id="loginPassword">
+                        <button class="form-btn" onclick="login()">Login</button>
+                    </div>
+                    
+                    <!-- Signup Form -->
+                    <div id="signupForm" class="form-container" style="display: none;">
+                        <h3>Create Account</h3>
+                        <input type="text" placeholder="Full Name" class="form-input" id="signupName">
+                        <input type="email" placeholder="Email" class="form-input" id="signupEmail">
+                        <input type="password" placeholder="Password" class="form-input" id="signupPassword">
+                        <input type="password" placeholder="Confirm Password" class="form-input" id="signupConfirm">
+                        <button class="form-btn" onclick="signup()">Sign Up</button>
+                    </div>
+
+                    <!-- Logged In View -->
+                    <div id="loggedInView" class="form-container" style="display: none;">
+                        <div class="user-info">
+                            <div class="user-avatar">👤</div>
+                            <h3 id="userName">Welcome!</h3>
+                            <p id="userEmail"></p>
+                        </div>
+                        <button class="form-btn logout-btn" onclick="logout()">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- How It Works Modal -->
+        <div class="how-modal" id="howModal">
+            <div class="how-content">
+                <div class="how-header">
+                    <h2>How It Works</h2>
+                    <button class="close-btn" onclick="closeHowItWorks()">&times;</button>
+                </div>
+                <div class="how-steps">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <div class="step-icon">🔍</div>
+                        <h3>Browse & Search</h3>
+                        <p>Explore our collection of premium perfumes or use the search feature to find your perfect scent by name or fragrance notes.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <div class="step-icon">🛒</div>
+                        <h3>Add to Cart</h3>
+                        <p>Select your favorite perfumes and add them to your shopping cart. Adjust quantities as needed.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <div class="step-icon">💳</div>
+                        <h3>Secure Checkout</h3>
+                        <p>Review your order and proceed to checkout. We accept all major payment methods with secure encryption.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">4</div>
+                        <div class="step-icon">📦</div>
+                        <h3>Fast Delivery</h3>
+                        <p>Your perfumes are carefully packaged and delivered to your doorstep within 3-5 business days.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero" id="hero">
+            <div class="hero-content">
+                <div class="badge">Premium fragrance collection</div>
+                <h1>Perfume to make your day Fresh</h1>
+                <p class="hero-description">Discover our exquisite collection of premium perfumes. Each scent crafted to elevate your presence and leave a lasting impression.</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="openShopModal()">
+                        🛒 SHOP NOW
+                    </button>
+                    <button class="btn btn-secondary" onclick="openHowItWorks()">HOW IT WORKS</button>
+                </div>
+            </div>
+            <div class="hero-product">
+                <div class="hero-product-card">
+                    <div class="product-icon">🌸</div>
+                    <div class="hero-labels" style="top: 20px; left: -30px;">
+                       
+                    </div>
+                    <div class="hero-labels" style="top: 50%; right: -40px;">
+                       
+                    </div>
+                    <div class="hero-labels" style="bottom: 40%; left: -40px;">
+                        
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+
+        <!-- Slideshow Section -->
+        <div class="slideshow-section" id="products">
+            <h2 class="section-title">Best Perfumes</h2>
+            
+            <div class="slideshow-container">
+                <button class="slide-nav prev" onclick="moveSlide(-1)">‹</button>
+                <button class="slide-nav next" onclick="moveSlide(1)">›</button>
+                
+                <div class="slideshow-wrapper" id="slideshowWrapper">
+                    <div class="slide">
+                        <img src="AQUATIC SCENT.png" alt="AQUATIC SCENT">
+                        <div class="slide-overlay">
+                            <div class="slide-title">ALAYA AQUA BLOOM</div>
+                            <div class="slide-description">Fresh aquatic notes with floral undertones</div>
+                        </div>
+                    </div>
+                    
+                    <div class="slide">
+                        <img src="PERFUME2.png" alt="Spice Vanilla">
+                        <div class="slide-overlay">
+                            <div class="slide-title">ALAYA SPICE VANILLA</div>
+                            <div class="slide-description">Warm vanilla blended with exotic spices</div>
+                        </div>
+                    </div>
+                    
+                    <div class="slide">
+                        <img src="PERFUME 3.png" alt="Green Tea">
+                        <div class="slide-overlay">
+                            <div class="slide-title">ALAYA GREEN TEA BLOOM</div>
+                            <div class="slide-description">Refreshing green tea with blooming florals</div>
+                        </div>
+                    </div>
+                    
+                    <div class="slide">
+                        <img src="PERFUME4.png" alt="Berry Blossom">
+                        <div class="slide-overlay">
+                            <div class="slide-title">ALAYA BERRY BLOSSOM</div>
+                            <div class="slide-description">Sweet berries with delicate blossom notes</div>
+                        </div>
+                    </div>
+                    
+                    <div class="slide">
+                        <img src="PERFUME 5.png" alt="Midnight Jasmine">
+                        <div class="slide-overlay">
+                            <div class="slide-title">ALAYA MIDNIGHT JASMINE</div>
+                            <div class="slide-description">Intoxicating jasmine with mysterious undertones</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide-dots" id="slideDots"></div>
+            
+            <button class="shop-now-btn" onclick="openShopModal()">SHOP NOW</button>
+        </div>
+
+        <!-- Perfume Trivia Section -->
+        <div class="trivia-section" id="trivia">
+            <h2 class="section-title">Perfume Trivia</h2>
+            <div class="trivia-grid">
+                <div class="trivia-card">
+                    <div class="trivia-icon">🏺</div>
+                    <h3>Ancient Origins</h3>
+                    <p>The word "perfume" comes from the Latin "per fumum," meaning "through smoke." Ancient civilizations burned aromatic resins and woods as offerings to the gods.</p>
+                </div>
+                <div class="trivia-card">
+                    <div class="trivia-icon">👃</div>
+                    <h3>Scent Memory</h3>
+                    <p>Humans can remember smells with 65% accuracy after a year, while visual recall is only about 50% after three months. Scent is the strongest trigger for memories!</p>
+                </div>
+                <div class="trivia-card">
+                    <div class="trivia-icon">🌹</div>
+                    <h3>Rose Power</h3>
+                    <p>It takes approximately 10,000 roses to produce just one kilogram of rose oil. That's why rose-based perfumes are among the most expensive!</p>
+                </div>
+                <div class="trivia-card">
+                    <div class="trivia-icon">⏰</div>
+                    <h3>Fragrance Notes</h3>
+                    <p>Perfumes are structured in three layers: top notes (first 15 minutes), middle notes (heart, 2-4 hours), and base notes (lasting impression, up to 24 hours).</p>
+                </div>
+                <div class="trivia-card">
+                    <div class="trivia-icon">👑</div>
+                    <h3>Royal Heritage</h3>
+                    <p>Cleopatra was obsessed with perfume. She used to scent the sails of her ships so her arrival could be detected from miles away!</p>
+                </div>
+                <div class="trivia-card">
+                    <div class="trivia-icon">🧪</div>
+                    <h3>Master Perfumers</h3>
+                    <p>A perfumer, or "nose," can distinguish over 3,000 different scents and it takes 7-10 years of training to become a master perfumer.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shop Modal -->
+    <div class="shop-modal" id="shopModal">
+        <div class="shop-content">
+            <div class="shop-header">
+                <h2>Our Perfume Collection</h2>
+                <button class="close-shop-btn" onclick="closeShopModal()">&times;</button>
+            </div>
+            
+            <div class="products-grid" id="productsGrid">
+               
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h2>Shopping Cart</h2>
+                <button class="close-btn" onclick="closeCart()">&times;</button>
+            </div>
+            <div id="cartItems"></div>
+            <div class="cart-total">
+                <div style="color: #666; margin-bottom: 10px;">Total Amount:</div>
+                <div class="total-amount" id="totalAmount">₱0.00</div>
+                <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Alaya Perfume</h3>
+                <p>Premium fragrances for every moment</p>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p>Email: alayaparfumix.com</p>
+                <p>Phone: +1 (555) 123-4567</p>
+            </div>
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <p>Instagram | Facebook | Twitter</p>
+            </div>
+        
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
